@@ -30,6 +30,15 @@ Tip: if `ctrl-shift-F1..F12` is awkward to bind, any key combination works. Upda
 3. **`camera walk toggle`.** Holds `f8`, which should be bound to Move and Steer (WoW's "both mouse buttons" run). That runs toward where the camera faces. Say it again to stop. A `/run MoveForwardStart()` macro would not work, because movement functions are protected and addon or macro script code can't call them.
 4. **`mount toggle`.** Retail only. `C_MountJournal.SummonByID(0)` summons a random favorite mount. On Classic clients use `/cast <your mount name>` instead.
 
+## Fishing mode (Forever Fishing addon)
+
+Say `fishing mode` (or `fish mode`) in WoW. Command mode turns off and only two phrases exist:
+
+- `fish` presses `space`, the addon's Fishing Key: cast, then say it again at the splash to reel in. The key only works while the addon's fishing bar is open (equip a rod with Auto Open on, or `/fish`). Otherwise `space` is Jump.
+- `command mode` leaves fishing mode. Alt-tabbing out of WoW also leaves it.
+
+`speech.timeout` in `world_of_warcraft_fishing.talon` sets how long Talon waits after you stop speaking. Lower is snappier but may cut words off. The mode indicator turns teal.
+
 ## Plain keybindings (no macro)
 
 Set these under Options → Key Bindings if they aren't already bound.

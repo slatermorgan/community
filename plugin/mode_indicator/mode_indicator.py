@@ -57,6 +57,7 @@ mod.setting("mode_indicator_color_deep_sleep", type=str)
 mod.setting("mode_indicator_color_dictation", type=str)
 mod.setting("mode_indicator_color_mixed", type=str)
 mod.setting("mode_indicator_color_command", type=str)
+mod.setting("mode_indicator_color_fishing", type=str)
 mod.setting("mode_indicator_color_other", type=str)
 
 
@@ -74,6 +75,7 @@ setting_values = dict.fromkeys(
         "user.mode_indicator_color_dictation",
         "user.mode_indicator_color_mixed",
         "user.mode_indicator_color_command",
+        "user.mode_indicator_color_fishing",
         "user.mode_indicator_color_other",
     )
 )
@@ -92,6 +94,8 @@ def get_mode_color() -> str:
         return settings.get("user.mode_indicator_color_mixed")
     if current_mode == "command":
         return settings.get("user.mode_indicator_color_command")
+    if current_mode == "fishing":
+        return settings.get("user.mode_indicator_color_fishing")
     return settings.get("user.mode_indicator_color_other")
 
 
@@ -216,6 +220,8 @@ def on_update_contexts():
             mode = "dictation"
     elif "command" in modes:
         mode = "command"
+    elif "user.fishing" in modes:
+        mode = "fishing"
     else:
         mode = "other"
 

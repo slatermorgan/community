@@ -6,9 +6,10 @@ ADDON.md) creates those macros and binds the keys below with /talon setup.
 world_of_warcraft_macros.md lists the same macros for doing it by hand.
 """
 
-from talon import Context, Module, actions, app
+from talon import Context, Module, actions, app, scope
 
 mod = Module()
+mod.mode("fishing", "World of Warcraft fishing mode: only `fish` and `command mode`")
 ctx = Context()
 mod.apps.world_of_warcraft = r"""
 app.name: /warcraft/i
@@ -116,6 +117,12 @@ def release_all():
     held_keys.clear()
 
 
+def _fishing_mode_off():
+    actions.mode.disable("user.fishing")
+    actions.user.command_mode()
+    actions.user.mode_indicator_set_visibility(None)
+
+
 def _on_app_deactivate(application):
     # Never leave W stuck down when alt-tabbing out of the game.
     name = (application.name or "").lower()
@@ -123,6 +130,10 @@ def _on_app_deactivate(application):
         if held_keys:
             release_all()
         release_spell()
+        # Fishing mode turns command mode off, and its commands only match in
+        # WoW, so leaving the game must restore command mode.
+        if "user.fishing" in scope.get("mode"):
+            _fishing_mode_off()
 
 
 app.register("app_deactivate", _on_app_deactivate)
@@ -130,6 +141,19 @@ app.register("app_deactivate", _on_app_deactivate)
 
 @mod.action_class
 class Actions:
+    def wow_fishing_mode_on():
+        """Enter fishing mode: only the fish and command mode commands are active"""
+        release_all()
+        release_spell()
+        actions.mode.disable("command")
+        actions.mode.disable("dictation")
+        actions.mode.enable("user.fishing")
+        actions.user.mode_indicator_set_visibility(True)
+
+    def wow_fishing_mode_off():
+        """Leave fishing mode and return to command mode"""
+        _fishing_mode_off()
+
     def wow_toggle_key(key: str):
         """Toggle holding a movement key; holding the opposite key is released first"""
         if key in held_keys:

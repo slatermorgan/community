@@ -1,6 +1,8 @@
 app: world_of_warcraft
 -
 tag(): user.unprefixed_numbers
+(fish | fishing) mode: user.wow_fishing_mode_on()
+
 # Movement. W/S/A/D are held with key(x:down) until toggled off.
 (walk | run) toggle: user.wow_toggle_key("w")
 backwards toggle: user.wow_toggle_key("s")
