@@ -11,4 +11,7 @@ settings():
 # key() on purpose: no Python on the latency-critical path.
 fish: key(space)
 
+# Same as the command-mode `bags open`.
+bags open: user.wow_press("bags")
+
 ^command mode$: user.wow_fishing_mode_off()

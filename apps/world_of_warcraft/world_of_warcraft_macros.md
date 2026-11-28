@@ -32,9 +32,10 @@ Tip: if `ctrl-shift-F1..F12` is awkward to bind, any key combination works. Upda
 
 ## Fishing mode (Forever Fishing addon)
 
-Say `fishing mode` (or `fish mode`) in WoW. Command mode turns off and only two phrases exist:
+Say `fishing mode` (or `fish mode`) in WoW. Command mode turns off and only these phrases exist:
 
 - `fish` presses `space`, the addon's Fishing Key: cast, then say it again at the splash to reel in. The key only works while the addon's fishing bar is open (equip a rod with Auto Open on, or `/fish`). Otherwise `space` is Jump.
+- `bags open` presses `b`, same as in command mode.
 - `command mode` leaves fishing mode. Alt-tabbing out of WoW also leaves it.
 
 `speech.timeout` in `world_of_warcraft_fishing.talon` sets how long Talon waits after you stop speaking. Lower is snappier but may cut words off. The mode indicator turns teal.
