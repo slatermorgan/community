@@ -1,6 +1,8 @@
 list: user.vocabulary
 -
 A P I: API
+L L M: LLM
+L L Ms: LLMs
 
 N map: nmap
 under documented: under-documented
