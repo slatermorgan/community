@@ -16,9 +16,6 @@ current_state = [UP, UP, UP, UP]
 last_state = [UP, UP, UP, UP]
 timestamps = [0.0, 0.0, 0.0, 0.0]
 
-# Left pedal: restore speech.enable on release only if speech was on before press.
-_left_foot_restore_speech = False
-
 
 def on_interval():
     for key in range(4):
@@ -78,7 +75,7 @@ class Actions:
 
     def foot_switch_top_down():
         """Foot switch button top:down"""
-        actions.user.mouse_scroll_up_continuous()
+        actions.user.mouse_scroll_down_continuous()
 
     def foot_switch_top_up(held: bool):
         """Foot switch button top:up"""
@@ -87,7 +84,7 @@ class Actions:
 
     def foot_switch_center_down():
         """Foot switch button center:down"""
-        actions.user.mouse_scroll_down_continuous()
+        actions.user.mouse_scroll_up_continuous()
 
     def foot_switch_center_up(held: bool):
         """Foot switch button center:up"""
@@ -95,18 +92,12 @@ class Actions:
             actions.user.mouse_scroll_stop()
 
     def foot_switch_left_down():
-        """Foot switch button left:down — Talon sleeps and Fn is held for the OS."""
-        global _left_foot_restore_speech
-        _left_foot_restore_speech = actions.speech.enabled()
-        actions.key("fn:down")
-        actions.speech.disable()
+        """Foot switch button left:down — same as F5: hold the dictation engine."""
+        actions.user.hold_dictation_start()
 
     def foot_switch_left_up(held: bool):
-        """Foot switch button left:up"""
-        global _left_foot_restore_speech
-        actions.key("fn:up")
-        if _left_foot_restore_speech:
-            actions.speech.enable()
+        """Foot switch button left:up — same as releasing F5."""
+        actions.user.hold_dictation_stop()
 
     def foot_switch_right_down():
         """Foot switch button right:down"""

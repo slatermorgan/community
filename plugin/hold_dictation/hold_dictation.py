@@ -6,7 +6,7 @@ ctx = Context()
 mod.setting(
     "hold_dictation_release_delay",
     type=float,
-    default=0.6,
+    default=1.2,
     desc="Extra seconds to stay in the hold state after releasing the key, on top of speech.timeout, so the last phrase is processed first",
 )
 mod.setting(
@@ -19,7 +19,7 @@ mod.setting(
 mod.setting(
     "hold_dictation_restore_engine",
     type=str,
-    default="Conformer D2 (2026-05-27)",
+    default="Conformer D (2025-01-06)",
     desc="Exact engine label to restore on release. speech.engine only reports the family (wav2letter), which would pick Talon's default Conformer instead of your model",
 )
 
@@ -58,7 +58,7 @@ def _restore() -> None:
 @mod.action_class
 class Actions:
     def hold_dictation_start():
-        """Switch to the hold engine; if Talon is asleep, also wake it into dictation"""
+        """Switch to dictation mode and the hold engine. Previous mode and engine are restored on release."""
         global _held, _saved_modes, _saved_engine
         _cancel_restore()  # pressed again before the delayed restore fired
         if _held:
@@ -73,14 +73,15 @@ class Actions:
                 ctx.settings["speech.engine"] = engine
 
         active = scope.get("mode")
-        if "sleep" in active:
-            _saved_modes = {m for m in _MODES if m in active}
+        saved = {m for m in _MODES if m in active}
+        if saved != {"dictation"}:
+            _saved_modes = saved
             for m in _MODES:
                 actions.mode.disable(m)
             actions.mode.enable("dictation")
 
     def hold_dictation_stop():
-        """After a short delay, restore the engine and (if it was asleep) sleep"""
+        """After a short delay, restore the previous mode and engine"""
         global _restore_job
         if not _held:
             return
